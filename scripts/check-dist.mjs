@@ -140,8 +140,8 @@ mustInclude(
     'href="https://meetlavalamp.com"',
     ">LavaLamp</a>",
     'rel="noopener noreferrer"',
-    'name="color-scheme" content="light"',
-    'name="theme-color" content="#fffff8"',
+    'name="color-scheme" content="dark"',
+    'name="theme-color" content="#16140f"',
   ],
   "home",
 );
@@ -513,7 +513,7 @@ mustInclude(
   css,
   [
     "100dvh",
-    "color-scheme:light",
+    "color-scheme:dark",
     "overflow-x:hidden",
     "Charter",
     ".page.home .layout{width:100%;max-width:calc(var(--text-col) + 2 * var(--pad-x))",
@@ -534,9 +534,9 @@ if (
 const aspectLink = css.match(/\.page\.home a\.aspect\{[^}]*\}/)?.[0] ?? "";
 if (
   !aspectLink.includes("text-decoration:underline") ||
-  !aspectLink.includes("color-mix(in srgb, currentColor 32%, transparent)")
+  !aspectLink.includes("color-mix(in srgb, currentColor 80%, transparent)")
 ) {
-  fail(`aspect links must keep a light resting underline: ${aspectLink || "missing"}`);
+  fail(`aspect links must keep a resting underline: ${aspectLink || "missing"}`);
 }
 const aspectHover = css.match(/\.page\.home a\.aspect:hover[^{]*\{[^}]*\}/)?.[0] ?? "";
 if (!aspectHover.includes("text-decoration:underline") || !aspectHover.includes("text-decoration-color:var(--hover)")) {
@@ -557,7 +557,9 @@ mustExclude(
     "live-pulse",
     "@keyframes",
     "Geist",
-    "color-scheme:dark",
+    "color-scheme:light",
+    "prefers-color-scheme",
+    "#fffff8",
     "#0a0a0a",
     ".inbox-address",
     ".mail-kind",
@@ -578,6 +580,63 @@ mustExclude(
   ],
   "css",
 );
+function channel(hex, index) {
+  const value = parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16) / 255;
+  return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+}
+
+function luminance(hex) {
+  return 0.2126 * channel(hex, 0) + 0.7152 * channel(hex, 1) + 0.0722 * channel(hex, 2);
+}
+
+function contrastRatio(foreground, background) {
+  const lighter = Math.max(luminance(foreground), luminance(background));
+  const darker = Math.min(luminance(foreground), luminance(background));
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+function cssVar(name) {
+  const match = css.match(new RegExp(`${name}:(#[0-9a-fA-F]{6})`));
+  if (!match) fail(`css is missing ${name}`);
+  return match[1].toLowerCase();
+}
+
+function assertContrast(foreground, background, minimum, label) {
+  const ratio = contrastRatio(foreground, background);
+  if (ratio < minimum) {
+    fail(`${label} contrast ${ratio.toFixed(2)} is below ${minimum} (${foreground} on ${background})`);
+  }
+}
+
+function composite(foreground, background, alpha) {
+  const fg = [0, 1, 2].map((index) => parseInt(foreground.slice(1 + index * 2, 3 + index * 2), 16));
+  const bg = [0, 1, 2].map((index) => parseInt(background.slice(1 + index * 2, 3 + index * 2), 16));
+  const mixed = fg.map((channel, index) => Math.round(channel * alpha + bg[index] * (1 - alpha)));
+  return `#${mixed.map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
+}
+
+const background = cssVar("--bg");
+for (const [name, minimum] of [
+  ["--text", 4.5],
+  ["--muted", 4.5],
+  ["--label", 4.5],
+  ["--link", 4.5],
+  ["--visited", 4.5],
+  ["--hover", 4.5],
+]) {
+  assertContrast(cssVar(name), background, minimum, name);
+}
+if (!css.includes("color-mix(in srgb, var(--link) 72%, transparent)")) {
+  fail("link underline must stay a 72% mix of the link color");
+}
+if (!css.includes("color-mix(in srgb, var(--visited) 72%, transparent)")) {
+  fail("visited underline must stay a 72% mix of the visited color");
+}
+assertContrast(composite(cssVar("--link"), background, 0.72), background, 4.5, "link underline");
+assertContrast(composite(cssVar("--muted"), background, 0.8), background, 4.5, "aspect underline");
+assertContrast(composite(cssVar("--visited"), background, 0.72), background, 4.5, "visited underline");
+assertContrast(cssVar("--text"), "#2c3f68", 4.5, "selection");
+
 const profilesRule = css.match(/\.page\.home \.profiles\{[^}]*\}/)?.[0] ?? "";
 if (!profilesRule.includes("flex-direction:column") || profilesRule.includes("flex-wrap")) {
   fail(`profiles must stack one link per row: ${profilesRule}`);

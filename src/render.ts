@@ -53,7 +53,7 @@ export function renderDevShell(): string {
   const title = escapeHtml(name);
   const desc = escapeHtml(description);
   const href = escapeHtml(url);
-  const color = escapeHtml(themeColor ?? "#fffff8");
+  const color = escapeHtml(themeColor ?? "#16140f");
   return `<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -71,7 +71,7 @@ export function renderDevShell(): string {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${title}</title>
     <meta name="description" content="${desc}" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="${color}" />
     <link rel="canonical" href="${href}" />
     <meta property="og:title" content="${title}" />
@@ -316,7 +316,7 @@ export function applyPageMeta(html: string, meta: PageMeta): string {
     .replace(/(<link rel="canonical" href=")[^"]*("\s*\/?>)/, `$1${href}$2`)
     .replace(
       /(<meta name="theme-color" content=")[^"]*("\s*\/?>)/,
-      `$1${escapeHtml(meta.themeColor ?? "#fffff8")}$2`,
+      `$1${escapeHtml(meta.themeColor ?? "#16140f")}$2`,
     );
 }
 
@@ -329,7 +329,7 @@ export function applyDocumentMeta(meta: PageMeta): void {
     ['meta[property="og:url"]', meta.url],
     ['meta[name="twitter:title"]', meta.title],
     ['meta[name="twitter:description"]', meta.description],
-    ['meta[name="theme-color"]', meta.themeColor ?? "#fffff8"],
+    ['meta[name="theme-color"]', meta.themeColor ?? "#16140f"],
   ];
   for (const [selector, value] of pairs) {
     document.querySelector(selector)?.setAttribute("content", value);
