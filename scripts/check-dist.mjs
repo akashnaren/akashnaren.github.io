@@ -135,7 +135,7 @@ mustInclude(
     "akashnaren@gmail.com",
     'class="layout"',
     "<h2 id=\"projects\">Projects</h2>",
-    ">OpenPi</a>",
+    ">BerryMind</a>",
     `href="${allowedOpenPiHref}"`,
     'href="https://meetlavalamp.com"',
     ">LavaLamp</a>",
@@ -231,7 +231,7 @@ mustExclude(
     "The Interface Is a Variable",
     "Entity Resolution",
     "reactive-flows",
-    ">openpi<",
+    ">berrymind<",
     "ARC-AGI",
     "Entity Resolution Across Fragmented Records",
     "I am running local language-model chat on a Raspberry Pi mesh.",
@@ -274,7 +274,7 @@ for (const [label, source] of [
   const hit = managedNeedles.find((needle) => source.includes(needle));
   if (hit) fail(`${label} still includes managed-by markup: ${hit}`);
 }
-if (/>(?:Tesla|Cybercab \+ Robotaxi Program|Grok|Raytheon|NASA L’SPACE|Multiscale Flow Physics Lab|LavaLamp|OpenPi)<svg class="ext"/.test(home)) {
+if (/>(?:Tesla|Cybercab \+ Robotaxi Program|Grok|Raytheon|NASA L’SPACE|Multiscale Flow Physics Lab|LavaLamp|BerryMind)<svg class="ext"/.test(home)) {
   fail("name links must stay unmarked");
 }
 const workSection = home.match(/aria-labelledby="work">[\s\S]*?<\/section>/)?.[0] ?? "";
@@ -349,7 +349,7 @@ if (researchSection.includes("Agent-Native UI") || researchSection.includes("age
 }
 const projectItems = projectsSection.match(/<li[\s>]/g) ?? [];
 if (projectItems.length !== 2) {
-  fail(`projects must list LavaLamp and OpenPi, found ${String(projectItems.length)}`);
+  fail(`projects must list LavaLamp and BerryMind, found ${String(projectItems.length)}`);
 }
 if (/<p[\s>]/.test(researchSection) || /<p[\s>]/.test(projectsSection)) {
   fail("research and projects must not include blurbs");
@@ -371,23 +371,23 @@ if (!lab.includes('rel="noopener noreferrer"') || lab.includes("reactive-flows")
 const projectRows = [...projectsSection.matchAll(/<li[\s\S]*?<\/li>/g)].map((match) => match[0]);
 const expectedProjects = [
   `<li title="LavaLamp"><span class="entry-name"><a href="https://meetlavalamp.com" target="_blank" rel="noopener noreferrer">LavaLamp</a></span></li>`,
-  `<li title="OpenPi"><span class="entry-name"><a href="${allowedOpenPiHref}" target="_blank" rel="noopener noreferrer">OpenPi</a></span></li>`,
+  `<li title="BerryMind"><span class="entry-name"><a href="${allowedOpenPiHref}" target="_blank" rel="noopener noreferrer">BerryMind</a></span></li>`,
 ];
 for (const [index, row] of expectedProjects.entries()) {
   if (projectRows[index] !== row) fail(`project row ${String(index + 1)} must be the name only: ${row}`);
 }
 const openPi = projectRows[1] ?? "";
 if ((openPi.match(/<a /g) ?? []).length !== 1) {
-  fail("OpenPi must be a single link");
+  fail("BerryMind must be a single link");
 }
-if (/paper\.pdf|>openpi</.test(openPi)) {
-  fail("OpenPi must not keep a PDF link or a separate openpi link");
+if (/paper\.pdf|>berrymind</.test(openPi)) {
+  fail("BerryMind must not keep a PDF link or a separate berrymind link");
 }
 if (!openPi.includes('rel="noopener noreferrer"') || !openPi.includes('target="_blank"')) {
-  fail("OpenPi must open in a new tab");
+  fail("BerryMind must open in a new tab");
 }
-if (researchSection.includes("OpenPi") || researchSection.includes('data-entry="openpi"') || /trycloudflare/.test(researchSection) || /trycloudflare/.test(projectsSection.replace(openPi, ""))) {
-  fail("OpenPi must stay on its own Projects entry");
+if (researchSection.includes("BerryMind") || researchSection.includes('data-entry="berrymind"') || /trycloudflare/.test(researchSection) || /trycloudflare/.test(projectsSection.replace(openPi, ""))) {
+  fail("BerryMind must stay on its own Projects entry");
 }
 if (home.includes('href="/research/pi-0.2-high/paper.pdf"')) {
   fail("the home page must not link the Pi paper PDF");
@@ -404,9 +404,9 @@ if (projectAnchors.length !== 2) {
   fail(`Projects must show exactly two links, found ${String(projectAnchors.length)}`);
 }
 const lavalampAt = projectsSection.indexOf(">LavaLamp</a>");
-const openPiAt = projectsSection.indexOf(">OpenPi</a>");
+const openPiAt = projectsSection.indexOf(">BerryMind</a>");
 if (lavalampAt === -1 || openPiAt === -1 || lavalampAt > openPiAt) {
-  fail("Projects must run LavaLamp, then OpenPi");
+  fail("Projects must run LavaLamp, then BerryMind");
 }
 if (/lavalamp|meetlavalamp|temporal-buddies/i.test(researchSection)) {
   fail("LavaLamp must stay in Projects");
@@ -649,7 +649,7 @@ if (profileRows.length !== 6 || (profilesList.match(/class="contact-mark"/g) ?? 
 if (readdirSync("dist/assets").some((name) => name.endsWith(".map"))) {
   fail("dist must not ship source maps");
 }
-mustExclude(js, ["requestAnimationFrame", "setInterval", "/research/rack/status.json", "webgl", "essay-pdf", "essay-back", "agentmail", "mail.grokbot.com", "bots' inbox", "Managed by ", "this site is managed by", "https://x.ai/bot", "site-credit", "aspect-gap", "·", "grok-bot-mark", "ARC-AGI", "Entity Resolution", "Structured Views for Agent-Native UIs", "Agent-Native UI", "agent-native-ui", "Interfaces for Computer-Use Agents", "The Interface Is a Variable", "reactive-flows", "fragmented records", "hallucination", "screenshots or a flat accessibility tree", ">openpi<", "Internal Tooling", "Part Data Hub", "Cybercab", "Grok Integrations", "https://grok.com", "asteroid preliminary design review", "terrain mapping", "temporal-buddies5.vercel.app", "Temporal", "sourceMappingURL", "cloudflareinsights", "personal agents collection", "profile lead", "/fleet/", 'class="collection"', "data-seat"], "js");
+mustExclude(js, ["requestAnimationFrame", "setInterval", "/research/rack/status.json", "webgl", "essay-pdf", "essay-back", "agentmail", "mail.grokbot.com", "bots' inbox", "Managed by ", "this site is managed by", "https://x.ai/bot", "site-credit", "aspect-gap", "·", "grok-bot-mark", "ARC-AGI", "Entity Resolution", "Structured Views for Agent-Native UIs", "Agent-Native UI", "agent-native-ui", "Interfaces for Computer-Use Agents", "The Interface Is a Variable", "reactive-flows", "fragmented records", "hallucination", "screenshots or a flat accessibility tree", ">berrymind<", "Internal Tooling", "Part Data Hub", "Cybercab", "Grok Integrations", "https://grok.com", "asteroid preliminary design review", "terrain mapping", "temporal-buddies5.vercel.app", "Temporal", "sourceMappingURL", "cloudflareinsights", "personal agents collection", "profile lead", "/fleet/", 'class="collection"', "data-seat"], "js");
 
 const manifest = read("dist/site.webmanifest");
 mustInclude(
