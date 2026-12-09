@@ -98,7 +98,7 @@ mustInclude(
     ">Tesla</a>",
     "https://www.rtx.com/raytheon",
     ">Raytheon</a>",
-    'title="Raytheon — Avionics Networking (Avionics)"',
+    'title="Raytheon — Avionics Systems (Avionics)"',
     "https://www.rtx.com/collinsaerospace/what-we-do/industries/military-and-defense/avionics#gdpr",
     "https://www.lspace.asu.edu/",
     ">NASA L’SPACE</a>",
@@ -119,9 +119,9 @@ mustInclude(
     ">Hugging Face</span>",
     ">Kaggle</span>",
     '<h2 id="mail">Mail</h2>',
-    '<meta name="description" content="Akash Premkumar. Tesla vehicle service and vehicle engineering, Raytheon avionics networking, NASA L’SPACE, and the Multiscale Flow Physics Lab at UC San Diego." />',
-    '<meta property="og:description" content="Akash Premkumar. Tesla vehicle service and vehicle engineering, Raytheon avionics networking, NASA L’SPACE, and the Multiscale Flow Physics Lab at UC San Diego." />',
-    '<meta name="twitter:description" content="Akash Premkumar. Tesla vehicle service and vehicle engineering, Raytheon avionics networking, NASA L’SPACE, and the Multiscale Flow Physics Lab at UC San Diego." />',
+    '<meta name="description" content="Akash Premkumar. Tesla vehicle service and vehicle engineering, Raytheon avionics systems, NASA L’SPACE, and the Multiscale Flow Physics Lab at UC San Diego." />',
+    '<meta property="og:description" content="Akash Premkumar. Tesla vehicle service and vehicle engineering, Raytheon avionics systems, NASA L’SPACE, and the Multiscale Flow Physics Lab at UC San Diego." />',
+    '<meta name="twitter:description" content="Akash Premkumar. Tesla vehicle service and vehicle engineering, Raytheon avionics systems, NASA L’SPACE, and the Multiscale Flow Physics Lab at UC San Diego." />',
     "<title>Akash Premkumar</title>",
     "https://github.com/akashnaren",
     "https://www.linkedin.com/in/akash-premkumar-39826b1b7/",
@@ -283,7 +283,7 @@ if (workRows.length !== 3) fail(`work must list three rows, found ${String(workR
 const expectedWork = [
   `<li title="Tesla — Vehicle Service (Software, Service, Parts)"><span class="entry-name"><a href="https://www.tesla.com/" target="_blank" rel="noopener noreferrer">Tesla</a></span><span class="entry-detail"> — Vehicle Service <span class="aspects">(<a class="aspect" href="https://www.tesla.com/careers/vehicle-software" target="_blank" rel="noopener noreferrer">Software</a>, <a class="aspect" href="https://service.tesla.com/en-US/" target="_blank" rel="noopener noreferrer">Service</a>, <a class="aspect" href="https://parts.tesla.com/en-US/landingpage" target="_blank" rel="noopener noreferrer">Parts</a>)</span></span></li>`,
   `<li title="Tesla — Vehicle Engineering (SI, Manufacturing, Robotaxi)"><span class="entry-name"><a href="https://www.tesla.com/" target="_blank" rel="noopener noreferrer">Tesla</a></span><span class="entry-detail"> — Vehicle Engineering <span class="aspects">(<a class="aspect" href="https://www.tesla.com/SI" target="_blank" rel="noopener noreferrer">SI</a>, <a class="aspect" href="https://www.tesla.com/manufacturing" target="_blank" rel="noopener noreferrer">Manufacturing</a>, <a class="aspect" href="https://www.tesla.com/robotaxi" target="_blank" rel="noopener noreferrer">Robotaxi</a>)</span></span></li>`,
-  `<li title="Raytheon — Avionics Networking (Avionics)"><span class="entry-name"><a href="https://www.rtx.com/raytheon" target="_blank" rel="noopener noreferrer">Raytheon</a></span><span class="entry-detail"> — Avionics Networking <span class="aspects">(<a class="aspect" href="https://www.rtx.com/collinsaerospace/what-we-do/industries/military-and-defense/avionics#gdpr" target="_blank" rel="noopener noreferrer">Avionics</a>)</span></span></li>`,
+  `<li title="Raytheon — Avionics Systems (Avionics)"><span class="entry-name"><a href="https://www.rtx.com/raytheon" target="_blank" rel="noopener noreferrer">Raytheon</a></span><span class="entry-detail"> — Avionics Systems <span class="aspects">(<a class="aspect" href="https://www.rtx.com/collinsaerospace/what-we-do/industries/military-and-defense/avionics#gdpr" target="_blank" rel="noopener noreferrer">Avionics</a>)</span></span></li>`,
 ];
 for (const [index, row] of expectedWork.entries()) {
   if (workRows[index] !== row) fail(`work row ${String(index + 1)} must keep the dash layout: ${row}`);
@@ -348,8 +348,8 @@ if (researchSection.includes("Agent-Native UI") || researchSection.includes("age
   fail("Agent-Native UI must not be listed under Research");
 }
 const projectItems = projectsSection.match(/<li[\s>]/g) ?? [];
-if (projectItems.length !== 2) {
-  fail(`projects must list LavaLamp and BerryMind, found ${String(projectItems.length)}`);
+if (projectItems.length !== 3) {
+  fail(`projects must list BerryMind, LavaLamp, and Additional Projects, found ${String(projectItems.length)}`);
 }
 if (/<p[\s>]/.test(researchSection) || /<p[\s>]/.test(projectsSection)) {
   fail("research and projects must not include blurbs");
@@ -370,13 +370,14 @@ if (!lab.includes('rel="noopener noreferrer"') || lab.includes("reactive-flows")
 }
 const projectRows = [...projectsSection.matchAll(/<li[\s\S]*?<\/li>/g)].map((match) => match[0]);
 const expectedProjects = [
-  `<li title="LavaLamp"><span class="entry-name"><a href="https://meetlavalamp.com" target="_blank" rel="noopener noreferrer">LavaLamp</a></span></li>`,
   `<li title="BerryMind"><span class="entry-name"><a href="${allowedOpenPiHref}" target="_blank" rel="noopener noreferrer">BerryMind</a></span></li>`,
+  `<li title="LavaLamp"><span class="entry-name"><a href="https://meetlavalamp.com" target="_blank" rel="noopener noreferrer">LavaLamp</a></span></li>`,
+  `<li title="Additional Projects"><span class="entry-name"><a href="https://github.com/akashnaren?tab=repositories" target="_blank" rel="noopener noreferrer">Additional Projects</a></span></li>`,
 ];
 for (const [index, row] of expectedProjects.entries()) {
   if (projectRows[index] !== row) fail(`project row ${String(index + 1)} must be the name only: ${row}`);
 }
-const openPi = projectRows[1] ?? "";
+const openPi = projectRows[0] ?? "";
 if ((openPi.match(/<a /g) ?? []).length !== 1) {
   fail("BerryMind must be a single link");
 }
@@ -400,13 +401,17 @@ if (projectPdfs.length !== 0) {
   fail("Projects must not link a paper PDF");
 }
 const projectAnchors = projectsSection.match(/<a /g) ?? [];
-if (projectAnchors.length !== 2) {
-  fail(`Projects must show exactly two links, found ${String(projectAnchors.length)}`);
+if (projectAnchors.length !== 3) {
+  fail(`Projects must show exactly three links, found ${String(projectAnchors.length)}`);
 }
-const lavalampAt = projectsSection.indexOf(">LavaLamp</a>");
 const openPiAt = projectsSection.indexOf(">BerryMind</a>");
-if (lavalampAt === -1 || openPiAt === -1 || lavalampAt > openPiAt) {
-  fail("Projects must run LavaLamp, then BerryMind");
+const lavalampAt = projectsSection.indexOf(">LavaLamp</a>");
+const additionalAt = projectsSection.indexOf(">Additional Projects</a>");
+if (openPiAt === -1 || lavalampAt === -1 || additionalAt === -1 || openPiAt > lavalampAt || lavalampAt > additionalAt) {
+  fail("Projects must run BerryMind, then LavaLamp, then Additional Projects");
+}
+if (!projectsSection.includes('href="https://github.com/akashnaren?tab=repositories"')) {
+  fail("Additional Projects must link the GitHub repositories tab");
 }
 if (/lavalamp|meetlavalamp|temporal-buddies/i.test(researchSection)) {
   fail("LavaLamp must stay in Projects");
@@ -655,7 +660,7 @@ const manifest = read("dist/site.webmanifest");
 mustInclude(
   manifest,
   [
-    "Akash Premkumar. Tesla vehicle service and vehicle engineering, Raytheon avionics networking, NASA L’SPACE, and the Multiscale Flow Physics Lab at UC San Diego.",
+    "Akash Premkumar. Tesla vehicle service and vehicle engineering, Raytheon avionics systems, NASA L’SPACE, and the Multiscale Flow Physics Lab at UC San Diego.",
   ],
   "manifest",
 );
