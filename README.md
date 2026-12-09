@@ -1,24 +1,34 @@
 # akashnaren.github.io
 
-Akash Premkumar’s personal site. Making things, and the odd project that does not fit anywhere else.
+Source for [akashnaren.github.io](https://akashnaren.github.io/), Akash Premkumar's personal site. Built with Vite and TypeScript and hosted on GitHub Pages.
 
-https://akashnaren.github.io/
-
-## Run
+## Local Development
 
 ```bash
 npm install
 npm run dev
-npm run build
-npm test
 ```
 
-`dev` writes the Vite entry from TypeScript and starts the local server. `build` typechecks, writes the pages, and copies them to the repo root for GitHub Pages. `test` checks that built HTML.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Writes the Vite entry to `index.html` and starts the local development server. |
+| `npm run build` | Typechecks the project, builds the site into `dist/`, and copies the output to the repository root. |
+| `npm test` | Checks the built HTML in `dist/` against the expected content and root files. |
 
-## Layout
+`npm run dev` and `npm run build` rewrite the root `index.html`. Run `npm run build` before committing to restore the published output.
 
-- `src/` holds the copy, the landing page, and the styles. Work, research, projects, profiles, and mail render on that one page.
-- `public/` holds the favicon, marks, and the fire-whirls poster. Vite copies it into the build.
-- `scripts/publish-pages.mjs` copies `dist/` onto the repo root (`index.html`, hashed `/assets`) so Pages can serve the files.
+## Structure
 
-GitHub Actions builds on push to `main` and deploys `dist/`.
+| Path | Description |
+| --- | --- |
+| `src/content.ts` | Site copy: Work, Research, Projects, Profiles, and Mail. |
+| `src/render.ts` | Renders the page HTML from the content. |
+| `src/style.css` | Site styles. |
+| `src/main.ts` | Client-side entry point. |
+| `public/` | Static assets, including the favicon, marks, robots.txt, and sitemap.xml. |
+| `scripts/` | Build, publish, and check scripts. |
+| `.github/workflows/deploy.yml` | GitHub Actions workflow for builds and deployment. |
+
+## Deployment
+
+Pushes to `main` run the GitHub Actions workflow, which builds the site, checks the output, and deploys `dist/` to GitHub Pages. Pull requests run the build and checks without deploying.
