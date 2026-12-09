@@ -148,7 +148,6 @@ export const projectLinks: readonly Paragraph[] = [
   [{ href: "https://github.com/akashnaren/kalshi-mcp", label: "Kalshi MCP" }],
   [{ href: "https://github.com/akashnaren/flight-computer-in-the-loop", label: "Flight Computer Anomaly Detector" }],
   [{ href: "https://github.com/akashnaren/grok-bot-harness-public", label: "Grok Bot Harness" }],
-  [{ href: "https://github.com/akashnaren?tab=repositories", label: "Additional Projects" }],
 ];
 
 export const personalMail = {
