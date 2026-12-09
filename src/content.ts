@@ -19,7 +19,7 @@ export type Contact = Link & {
 
 export const name = "Akash Premkumar";
 export const description =
-  "Akash Premkumar. Tesla vehicle service and vehicle engineering, Raytheon avionics networking, NASA L’SPACE, and the Multiscale Flow Physics Lab at UC San Diego.";
+  "Akash Premkumar. Tesla vehicle service and vehicle engineering, Raytheon avionics systems, NASA L’SPACE, and the Multiscale Flow Physics Lab at UC San Diego.";
 export const url = "https://akashnaren.github.io/";
 export const themeColor = "#16140f";
 
@@ -57,7 +57,7 @@ export const workLines: readonly Paragraph[] = [
     " — ",
     {
       kind: "aspects",
-      role: "Avionics Networking",
+      role: "Avionics Systems",
       aspects: [
         {
           href: "https://www.rtx.com/collinsaerospace/what-we-do/industries/military-and-defense/avionics#gdpr",
@@ -143,8 +143,9 @@ export const contact: readonly Contact[] = [
 ];
 
 export const projectLinks: readonly Paragraph[] = [
-  [{ href: "https://meetlavalamp.com", label: "LavaLamp" }],
   [{ href: "https://rpi-pi4.taild6c87d.ts.net/", label: "BerryMind" }],
+  [{ href: "https://meetlavalamp.com", label: "LavaLamp" }],
+  [{ href: "https://github.com/akashnaren?tab=repositories", label: "Additional Projects" }],
 ];
 
 export const personalMail = {
