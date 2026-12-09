@@ -57,6 +57,7 @@ const leakNeedles = [
 ];
 
 const allowedOpenPiHref = "https://rpi-pi4.taild6c87d.ts.net/";
+const grokBotHarnessHref = "https://github.com/akashnaren/grok-bot-harness-public";
 
 const home = read("dist/index.html");
 const spa = read("dist/404.html");
@@ -147,7 +148,12 @@ mustInclude(
 );
 
 mustExclude(
-  home.replaceAll(allowedOpenPiHref, ""),
+  home
+    .replaceAll(allowedOpenPiHref, "")
+    .replaceAll(
+      `<li title="Grok Bot Harness"><span class="entry-name"><a href="${grokBotHarnessHref}" target="_blank" rel="noopener noreferrer">Grok Bot Harness</a></span></li>`,
+      "",
+    ),
   [
     ...leakNeedles,
     "Network Intelligence Platform",
@@ -348,8 +354,8 @@ if (researchSection.includes("Agent-Native UI") || researchSection.includes("age
   fail("Agent-Native UI must not be listed under Research");
 }
 const projectItems = projectsSection.match(/<li[\s>]/g) ?? [];
-if (projectItems.length !== 3) {
-  fail(`projects must list BerryMind, LavaLamp, and Additional Projects, found ${String(projectItems.length)}`);
+if (projectItems.length !== 6) {
+  fail(`projects must list BerryMind, LavaLamp, Kalshi MCP, Flight Computer Anomaly Detector, Grok Bot Harness, and Additional Projects, found ${String(projectItems.length)}`);
 }
 if (/<p[\s>]/.test(researchSection) || /<p[\s>]/.test(projectsSection)) {
   fail("research and projects must not include blurbs");
@@ -372,6 +378,9 @@ const projectRows = [...projectsSection.matchAll(/<li[\s\S]*?<\/li>/g)].map((mat
 const expectedProjects = [
   `<li title="BerryMind"><span class="entry-name"><a href="${allowedOpenPiHref}" target="_blank" rel="noopener noreferrer">BerryMind</a></span></li>`,
   `<li title="LavaLamp"><span class="entry-name"><a href="https://meetlavalamp.com" target="_blank" rel="noopener noreferrer">LavaLamp</a></span></li>`,
+  `<li title="Kalshi MCP"><span class="entry-name"><a href="https://github.com/akashnaren/kalshi-mcp" target="_blank" rel="noopener noreferrer">Kalshi MCP</a></span></li>`,
+  `<li title="Flight Computer Anomaly Detector"><span class="entry-name"><a href="https://github.com/akashnaren/flight-computer-in-the-loop" target="_blank" rel="noopener noreferrer">Flight Computer Anomaly Detector</a></span></li>`,
+  `<li title="Grok Bot Harness"><span class="entry-name"><a href="${grokBotHarnessHref}" target="_blank" rel="noopener noreferrer">Grok Bot Harness</a></span></li>`,
   `<li title="Additional Projects"><span class="entry-name"><a href="https://github.com/akashnaren?tab=repositories" target="_blank" rel="noopener noreferrer">Additional Projects</a></span></li>`,
 ];
 for (const [index, row] of expectedProjects.entries()) {
@@ -401,14 +410,18 @@ if (projectPdfs.length !== 0) {
   fail("Projects must not link a paper PDF");
 }
 const projectAnchors = projectsSection.match(/<a /g) ?? [];
-if (projectAnchors.length !== 3) {
-  fail(`Projects must show exactly three links, found ${String(projectAnchors.length)}`);
+if (projectAnchors.length !== 6) {
+  fail(`Projects must show exactly six links, found ${String(projectAnchors.length)}`);
 }
 const openPiAt = projectsSection.indexOf(">BerryMind</a>");
 const lavalampAt = projectsSection.indexOf(">LavaLamp</a>");
 const additionalAt = projectsSection.indexOf(">Additional Projects</a>");
-if (openPiAt === -1 || lavalampAt === -1 || additionalAt === -1 || openPiAt > lavalampAt || lavalampAt > additionalAt) {
-  fail("Projects must run BerryMind, then LavaLamp, then Additional Projects");
+const kalshiAt = projectsSection.indexOf(">Kalshi MCP</a>");
+const flightAt = projectsSection.indexOf(">Flight Computer Anomaly Detector</a>");
+const harnessAt = projectsSection.indexOf(">Grok Bot Harness</a>");
+const order = [openPiAt, lavalampAt, kalshiAt, flightAt, harnessAt, additionalAt];
+if (order.includes(-1) || order.some((at, i) => i > 0 && at < order[i - 1])) {
+  fail("Projects must run BerryMind, LavaLamp, Kalshi MCP, Flight Computer Anomaly Detector, Grok Bot Harness, then Additional Projects");
 }
 if (!projectsSection.includes('href="https://github.com/akashnaren?tab=repositories"')) {
   fail("Additional Projects must link the GitHub repositories tab");
