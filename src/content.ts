@@ -76,6 +76,8 @@ export const researchHeading = "Research";
 
 export const projectsHeading = "Projects";
 
+export const certificationsHeading = "Certifications";
+
 export const researchLines: readonly Paragraph[] = [
   [
     { href: "https://www.lspace.asu.edu/", label: "NASA L’SPACE" },
@@ -148,6 +150,10 @@ export const projectLinks: readonly Paragraph[] = [
   [{ href: "https://github.com/akashnaren/kalshi-mcp", label: "Kalshi MCP" }],
   [{ href: "https://github.com/akashnaren/flight-computer-in-the-loop", label: "Flight Computer Anomaly Detector" }],
   [{ href: "https://github.com/akashnaren/grok-bot-harness-public", label: "Grok Bot Harness" }],
+];
+
+export const certificationLinks: readonly Paragraph[] = [
+  [{ href: "https://www.credential.net/profile/akashnarendranpremkumar171788/wallet", label: "Credential Wallet" }],
 ];
 
 export const personalMail = {
