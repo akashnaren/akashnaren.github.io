@@ -322,12 +322,12 @@ for (const match of homeAnchors) {
   }
 }
 const homeSections = home.match(/<section class="section"/g) ?? [];
-if (homeSections.length !== 5) {
-  fail(`home must have Work, Research, Projects, Profiles, and Mail sections, found ${String(homeSections.length)}`);
+if (homeSections.length !== 6) {
+  fail(`home must have Work, Research, Projects, Certifications, Profiles, and Mail sections, found ${String(homeSections.length)}`);
 }
-const sectionOrder = ["work", "research", "projects", "profiles", "mail"].map((id) => home.indexOf(`id="${id}"`));
+const sectionOrder = ["work", "research", "projects", "certifications", "profiles", "mail"].map((id) => home.indexOf(`id="${id}"`));
 if (sectionOrder.some((at) => at < 0) || sectionOrder.some((at, i) => i > 0 && at < sectionOrder[i - 1])) {
-  fail("home sections must run Work, Research, Projects, Profiles, then Mail");
+  fail("home sections must run Work, Research, Projects, Certifications, Profiles, then Mail");
 }
 const mainEnd = home.indexOf("</main>");
 if (mainEnd < 0) fail("home is missing </main>");
@@ -423,6 +423,30 @@ if (order.includes(-1) || order.some((at, i) => i > 0 && at < order[i - 1])) {
 }
 if (/lavalamp|meetlavalamp|temporal-buddies/i.test(researchSection)) {
   fail("LavaLamp must stay in Projects");
+}
+
+const credentialWalletHref = "https://www.credential.net/profile/akashnarendranpremkumar171788/wallet";
+const certificationsSection = home.match(/aria-labelledby="certifications">[\s\S]*?<\/section>/)?.[0] ?? "";
+if (!certificationsSection) fail("home is missing the Certifications section");
+if (!certificationsSection.includes('<h2 id="certifications">Certifications</h2>')) {
+  fail("Certifications heading must read Certifications");
+}
+const certificationRows = [...certificationsSection.matchAll(/<li[\s\S]*?<\/li>/g)].map((match) => match[0]);
+const expectedCertificationRow = `<li title="Credential Wallet"><span class="entry-name"><a href="${credentialWalletHref}" target="_blank" rel="noopener noreferrer">Credential Wallet</a></span></li>`;
+if (certificationRows.length !== 1) {
+  fail(`Certifications must list only the Credential Wallet, found ${String(certificationRows.length)} rows`);
+}
+if (certificationRows[0] !== expectedCertificationRow) {
+  fail(`Certifications row must be the Credential Wallet name only: ${expectedCertificationRow}`);
+}
+if ((certificationsSection.match(/<a /g) ?? []).length !== 1 || /<p[\s>]/.test(certificationsSection)) {
+  fail("Certifications must show exactly one link and no blurbs");
+}
+const projectsSectionAt = home.indexOf('aria-labelledby="projects"');
+const certificationsSectionAt = home.indexOf('aria-labelledby="certifications"');
+const profilesSectionAt = home.indexOf('aria-labelledby="profiles"');
+if (!(projectsSectionAt < certificationsSectionAt && certificationsSectionAt < profilesSectionAt)) {
+  fail("Certifications must sit between Projects and Profiles");
 }
 
 mustExclude(

@@ -1,4 +1,6 @@
 import {
+  certificationLinks,
+  certificationsHeading,
   contact,
   description,
   isLink,
@@ -255,6 +257,10 @@ function renderProjectsSection(): string {
   return renderBand("projects", projectsHeading, projectLinks, true);
 }
 
+function renderCertificationsSection(): string {
+  return renderBand("certifications", certificationsHeading, certificationLinks, true);
+}
+
 export function renderSite(): string {
   return `<div class="page home" id="holder">
     <div class="layout">
@@ -265,6 +271,7 @@ export function renderSite(): string {
         ${renderBand("work", workHeading, workLines, true)}
         ${renderBand("research", researchHeading, researchLines, true)}
         ${renderProjectsSection()}
+        ${renderCertificationsSection()}
         ${renderProfiles()}
         ${renderMail()}
       </main>
