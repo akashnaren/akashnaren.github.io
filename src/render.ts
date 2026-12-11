@@ -268,12 +268,20 @@ export function renderSite(): string {
         <header>
           <h1>${escapeHtml(name)}</h1>
         </header>
-        ${renderBand("work", workHeading, workLines, true)}
-        ${renderBand("research", researchHeading, researchLines, true)}
-        ${renderProjectsSection()}
-        ${renderCertificationsSection()}
-        ${renderProfiles()}
-        ${renderMail()}
+        <div class="spread">
+          <div class="spread-col">
+            ${renderBand("work", workHeading, workLines, true)}
+            ${renderBand("research", researchHeading, researchLines, true)}
+          </div>
+          <div class="spread-col">
+            ${renderProjectsSection()}
+            ${renderCertificationsSection()}
+          </div>
+        </div>
+        <div class="spread spread-end">
+          ${renderProfiles()}
+          ${renderMail()}
+        </div>
       </main>
     </div>
   </div>`;

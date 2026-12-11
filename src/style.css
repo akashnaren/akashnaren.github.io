@@ -344,3 +344,66 @@ a:focus-visible {
     transition: none;
   }
 }
+
+/* Wrappers disappear below the desktop breakpoint, so the sections stack as before. */
+.spread,
+.spread-col {
+  display: contents;
+}
+
+/* Two columns once each one can keep the current measure. Shorter viewports stay one column. */
+@media (min-width: 75rem) {
+  .page.home .layout {
+    max-width: 80rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .page.home .stage {
+    max-width: none;
+  }
+
+  .page.home header {
+    margin-bottom: var(--section-gap);
+  }
+
+  .page.home .spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 3.25rem;
+    align-items: start;
+    min-width: 0;
+  }
+
+  .page.home .spread + .spread {
+    margin-top: var(--section-gap);
+  }
+
+  .page.home .spread-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+    min-width: 0;
+  }
+
+  .page.home .spread .section {
+    margin-top: 0;
+    min-width: 0;
+  }
+
+  .page.home .spread .profiles {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1.15rem;
+    row-gap: 0.35rem;
+  }
+
+  .page.home .spread .profiles > li {
+    flex: none;
+  }
+
+  .page.home .spread .profiles .contact-link {
+    white-space: nowrap;
+  }
+}
