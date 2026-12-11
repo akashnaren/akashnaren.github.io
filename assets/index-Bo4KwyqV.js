@@ -18,12 +18,20 @@
         <header>
           <h1>${v(e)}</h1>
         </header>
-        ${j(`work`,i,a,!0)}
-        ${j(`research`,c,d,!0)}
-        ${I()}
-        ${L()}
-        ${N()}
-        ${P()}
+        <div class="spread">
+          <div class="spread-col">
+            ${j(`work`,i,a,!0)}
+            ${j(`research`,c,d,!0)}
+          </div>
+          <div class="spread-col">
+            ${I()}
+            ${L()}
+          </div>
+        </div>
+        <div class="spread spread-end">
+          ${N()}
+          ${P()}
+        </div>
       </main>
     </div>
   </div>`}function z(e){document.title=e.title;let t=[[`meta[name="description"]`,e.description],[`meta[property="og:title"]`,e.title],[`meta[property="og:description"]`,e.description],[`meta[property="og:url"]`,e.url],[`meta[name="twitter:title"]`,e.title],[`meta[name="twitter:description"]`,e.description],[`meta[name="theme-color"]`,e.themeColor??`#16140f`]];for(let[e,n]of t)document.querySelector(e)?.setAttribute(`content`,n);document.querySelector(`link[rel="canonical"]`)?.setAttribute(`href`,e.url)}function B(){let e=document.getElementById(`holder`);e&&(e.classList.contains(`home`)||(e.outerHTML=R()),z(_))}B();
