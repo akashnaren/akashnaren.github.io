@@ -137,11 +137,6 @@ export const contact: readonly Contact[] = [
     label: "Hugging Face",
     mark: "/marks/huggingface.svg",
   },
-  {
-    href: "https://www.kaggle.com/akashpnaren",
-    label: "Kaggle",
-    mark: "/marks/kaggle.svg",
-  },
 ];
 
 export const projectLinks: readonly Paragraph[] = [

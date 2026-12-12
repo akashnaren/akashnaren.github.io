@@ -118,7 +118,6 @@ mustInclude(
     ">X</span>",
     ">Cursor</span>",
     ">Hugging Face</span>",
-    ">Kaggle</span>",
     '<h2 id="mail">Mail</h2>',
     '<meta name="description" content="Akash Premkumar. Tesla vehicle service and vehicle engineering, Raytheon avionics systems, NASA L’SPACE, and the Multiscale Flow Physics Lab at UC San Diego." />',
     '<meta property="og:description" content="Akash Premkumar. Tesla vehicle service and vehicle engineering, Raytheon avionics systems, NASA L’SPACE, and the Multiscale Flow Physics Lab at UC San Diego." />',
@@ -129,7 +128,6 @@ mustInclude(
     "https://x.com/akashpn",
     "https://cursor.com/@akashpn",
     "https://huggingface.co/akashnaren",
-    "https://www.kaggle.com/akashpnaren",
     'src="/marks/github.svg"',
     'src="/marks/cursor.svg"',
     "mailto:akashnaren@gmail.com",
@@ -680,8 +678,8 @@ if (!profilesRule.includes("flex-direction:column") || profilesRule.includes("fl
 }
 const profilesList = home.match(/<ul class="profiles">[\s\S]*?<\/ul>/)?.[0] ?? "";
 const profileRows = profilesList.match(/<li>/g) ?? [];
-if (profileRows.length !== 6 || (profilesList.match(/class="contact-mark"/g) ?? []).length !== 6) {
-  fail("profiles must keep six icon links, one list item each");
+if (profileRows.length !== 5 || (profilesList.match(/class="contact-mark"/g) ?? []).length !== 5) {
+  fail("profiles must keep five icon links, one list item each");
 }
 if (readdirSync("dist/assets").some((name) => name.endsWith(".map"))) {
   fail("dist must not ship source maps");
