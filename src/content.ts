@@ -129,7 +129,7 @@ export const contact: readonly Contact[] = [
   },
   {
     href: "https://cursor.com/@akashpn",
-    label: "Cursor",
+    label: "Grok Build",
     mark: "/marks/cursor.svg",
   },
   {
