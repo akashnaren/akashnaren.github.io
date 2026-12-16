@@ -116,7 +116,7 @@ mustInclude(
     ">GitHub</span>",
     ">LinkedIn</span>",
     ">X</span>",
-    ">Cursor</span>",
+    ">Grok Build</span>",
     ">Hugging Face</span>",
     '<h2 id="mail">Mail</h2>',
     '<meta name="description" content="Akash Premkumar. Tesla vehicle service and vehicle engineering, Raytheon avionics systems, NASA L’SPACE, and the Multiscale Flow Physics Lab at UC San Diego." />',
