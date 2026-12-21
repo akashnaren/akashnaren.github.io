@@ -352,8 +352,8 @@ if (researchSection.includes("Agent-Native UI") || researchSection.includes("age
   fail("Agent-Native UI must not be listed under Research");
 }
 const projectItems = projectsSection.match(/<li[\s>]/g) ?? [];
-if (projectItems.length !== 5) {
-  fail(`projects must list BerryMind, LavaLamp, Kalshi MCP, Flight Computer Anomaly Detector, and Grok Bot Harness, found ${String(projectItems.length)}`);
+if (projectItems.length !== 6) {
+  fail(`projects must list BerryMind, LavaLamp, Kalshi MCP, Flight Computer Anomaly Detector, Grok Bot Harness, and GitHub (Additional Projects), found ${String(projectItems.length)}`);
 }
 if (/<p[\s>]/.test(researchSection) || /<p[\s>]/.test(projectsSection)) {
   fail("research and projects must not include blurbs");
@@ -379,6 +379,7 @@ const expectedProjects = [
   `<li title="Kalshi MCP"><span class="entry-name"><a href="https://github.com/akashnaren/kalshi-mcp" target="_blank" rel="noopener noreferrer">Kalshi MCP</a></span></li>`,
   `<li title="Flight Computer Anomaly Detector"><span class="entry-name"><a href="https://github.com/akashnaren/flight-computer-in-the-loop" target="_blank" rel="noopener noreferrer">Flight Computer Anomaly Detector</a></span></li>`,
   `<li title="Grok Bot Harness"><span class="entry-name"><a href="${grokBotHarnessHref}" target="_blank" rel="noopener noreferrer">Grok Bot Harness</a></span></li>`,
+  `<li title="GitHub (Additional Projects)"><span class="entry-name"><a href="https://github.com/akashnaren?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub (Additional Projects)</a></span></li>`,
 ];
 for (const [index, row] of expectedProjects.entries()) {
   if (projectRows[index] !== row) fail(`project row ${String(index + 1)} must be the name only: ${row}`);
@@ -407,17 +408,21 @@ if (projectPdfs.length !== 0) {
   fail("Projects must not link a paper PDF");
 }
 const projectAnchors = projectsSection.match(/<a /g) ?? [];
-if (projectAnchors.length !== 5) {
-  fail(`Projects must show exactly five links, found ${String(projectAnchors.length)}`);
+if (projectAnchors.length !== 6) {
+  fail(`Projects must show exactly six links, found ${String(projectAnchors.length)}`);
 }
 const openPiAt = projectsSection.indexOf(">BerryMind</a>");
 const lavalampAt = projectsSection.indexOf(">LavaLamp</a>");
 const kalshiAt = projectsSection.indexOf(">Kalshi MCP</a>");
 const flightAt = projectsSection.indexOf(">Flight Computer Anomaly Detector</a>");
 const harnessAt = projectsSection.indexOf(">Grok Bot Harness</a>");
-const order = [openPiAt, lavalampAt, kalshiAt, flightAt, harnessAt];
+const additionalAt = projectsSection.indexOf(">GitHub (Additional Projects)</a>");
+const order = [openPiAt, lavalampAt, kalshiAt, flightAt, harnessAt, additionalAt];
 if (order.includes(-1) || order.some((at, i) => i > 0 && at < order[i - 1])) {
-  fail("Projects must run BerryMind, LavaLamp, Kalshi MCP, Flight Computer Anomaly Detector, and Grok Bot Harness");
+  fail("Projects must run BerryMind, LavaLamp, Kalshi MCP, Flight Computer Anomaly Detector, Grok Bot Harness, then GitHub (Additional Projects)");
+}
+if (!projectsSection.includes('href="https://github.com/akashnaren?tab=repositories"')) {
+  fail("GitHub (Additional Projects) must link the GitHub repositories tab");
 }
 if (/lavalamp|meetlavalamp|temporal-buddies/i.test(researchSection)) {
   fail("LavaLamp must stay in Projects");
