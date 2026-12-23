@@ -74,7 +74,7 @@ export const mailHeading = "Mail";
 
 export const researchHeading = "Research";
 
-export const projectsHeading = "Projects";
+export const projectsHeading = "Software Factory (Projects)";
 
 export const certificationsHeading = "Certifications";
 

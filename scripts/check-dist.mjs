@@ -133,7 +133,7 @@ mustInclude(
     "mailto:akashnaren@gmail.com",
     "akashnaren@gmail.com",
     'class="layout"',
-    "<h2 id=\"projects\">Projects</h2>",
+    "<h2 id=\"projects\">Software Factory (Projects)</h2>",
     ">BerryMind</a>",
     `href="${allowedOpenPiHref}"`,
     'href="https://meetlavalamp.com"',
